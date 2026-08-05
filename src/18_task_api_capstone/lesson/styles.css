@@ -1,0 +1,22 @@
+@layer lesson.chapter {
+  .capstone-routes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.7rem; margin: 1.7rem 0; }
+  .capstone-routes div { display: grid; min-height: 4.7rem; padding: 1rem; align-content: center; gap: 0.35rem; border-left: 0.3rem solid var(--color-accent); background: var(--color-accent-soft); }
+  .capstone-routes div:nth-child(2) { border-left-color: var(--color-success); background: var(--color-success-soft); }
+  .capstone-routes div:nth-child(3) { border-left-color: var(--color-warning); background: var(--color-warning-soft); }
+  .capstone-routes div:nth-child(4) { border-left-color: var(--color-danger); background: var(--color-danger-soft); }
+  .capstone-routes code, .scenario-matrix strong, .capstone-workflow strong { font-family: var(--font-mono); }
+  .capstone-routes span, .capstone-workflow small { color: var(--color-muted); font-size: 0.78rem; }
+  .scenario-matrix { display: grid; grid-template-columns: 1.25fr 0.85fr 1.3fr; margin: 1.7rem 0; border-top: var(--border-width) solid var(--color-line); border-left: var(--border-width) solid var(--color-line); }
+  .scenario-matrix > div { display: contents; }
+  .scenario-matrix > div > * { display: flex; min-height: 3.2rem; margin: 0; padding: 0.7rem; align-items: center; border-right: var(--border-width) solid var(--color-line); border-bottom: var(--border-width) solid var(--color-line); background: var(--color-surface); font-size: 0.8rem; }
+  .scenario-matrix .scenario-head > * { background: var(--color-accent-soft); color: var(--color-muted); font-weight: 700; text-transform: uppercase; }
+  .scenario-matrix strong { font-size: 0.76rem; }
+  .scenario-matrix b { color: var(--color-danger); font-family: var(--font-mono); }
+  .capstone-workflow { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.7rem; margin: 1.7rem 0; }
+  .capstone-workflow div { display: grid; min-height: 6.2rem; padding: 1rem; align-content: center; gap: 0.35rem; background: var(--color-surface); border-top: 0.25rem solid var(--color-accent); }
+  .capstone-workflow div:nth-child(2) { border-top-color: var(--color-success); }
+  .capstone-workflow div:nth-child(3) { border-top-color: var(--color-warning); }
+  .capstone-workflow div:nth-child(4) { border-top-color: var(--color-danger); }
+  .capstone-workflow span { color: var(--color-muted); font-family: var(--font-mono); font-size: 0.72rem; }
+  @media (max-width: 700px) { .capstone-routes, .capstone-workflow { grid-template-columns: 1fr; } .scenario-matrix { grid-template-columns: 1.2fr 0.9fr 1.2fr; overflow-x: auto; } .scenario-matrix > div > * { min-width: 7rem; } }
+}

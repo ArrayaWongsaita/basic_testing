@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="บทอ่านก่อนเริ่ม Lab ของ Vitest บทที่ 03: String Values และ String Matchers"
+    />
+    <title>อ่านก่อนเริ่ม Lab — 03 / String Values</title>
+    <link rel="stylesheet" href="../../styles/lesson.css" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body data-lesson="string">
+    <a class="skip-link" href="#main-content">ข้ามไปยังเนื้อหา</a>
+
+    <div class="page-shell">
+      <header class="site-header">
+        <a class="brand" href="#overview" aria-label="กลับไปด้านบน">
+          <span class="brand-mark" aria-hidden="true">V</span>
+          <span>
+            <strong>Basic Vitest</strong>
+            <small>chapter 03 / pre-lab</small>
+          </span>
+        </a>
+        <span class="header-note">อ่านก่อนเริ่ม lab</span>
+      </header>
+
+      <main id="main-content">
+        <article class="lesson-document">
+          <section class="lesson-intro" id="overview" aria-labelledby="page-title">
+            <p class="eyebrow">03 / String Values</p>
+            <h1 id="page-title">เขียน test ให้รู้ว่า<br /><em>ข้อความถูกต้องอย่างไร</em></h1>
+            <p class="lead">
+              จากบท Number Values เรารู้แล้วว่า output ต้องมีหลักฐานรองรับ
+              บทนี้จะเปลี่ยน output ให้เป็นข้อความ และเลือกคำถามให้ตรงกับสิ่งที่อยากพิสูจน์
+            </p>
+
+            <p class="lesson-thesis">
+              <span class="annotation-label">คำถามหลักของบทนี้</span>
+              <strong>เราควรเลือกคำถามแบบไหนเพื่อพิสูจน์ข้อความ?</strong>
+            </p>
+          </section>
+
+          <nav class="lesson-nav" aria-label="สารบัญบทเรียน">
+            <a href="#mental-model">คิดแบบ input → output</a>
+            <a href="#aaa">ทบทวนโครง test</a>
+            <a href="#matchers">เลือก matcher</a>
+            <a href="#failure">อ่าน failure</a>
+          </nav>
+
+          <section class="lesson-section learning-goals" aria-labelledby="goals-title">
+            <div class="section-heading">
+              <p class="section-label">ก่อนลงมือเขียน</p>
+              <h2 id="goals-title">มองให้เห็น 3 อย่าง</h2>
+            </div>
+
+            <div class="goal-list">
+              <div class="goal-item">
+                <span class="goal-number">01</span>
+                <div>
+                  <h3>ผลลัพธ์ที่เป็นข้อความ</h3>
+                  <p>มองให้เห็นว่า function รับ string input แล้วคืนข้อความอะไรกลับมา</p>
+                </div>
+              </div>
+              <div class="goal-item">
+                <span class="goal-number">02</span>
+                <div>
+                  <h3>คำถามที่ใช่</h3>
+                  <p>เลือกว่าจะตรวจทั้งค่า คำบางส่วน ความยาว รูปแบบ หรือการไม่มีข้อความนั้น</p>
+                </div>
+              </div>
+              <div class="goal-item">
+                <span class="goal-number">03</span>
+                <div>
+                  <h3>หลักฐานจาก failure</h3>
+                  <p>เมื่อ test fail ให้เทียบ expected กับ received ก่อนเดาว่าอะไรผิด</p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="lesson-section mental-model" id="mental-model" aria-labelledby="model-title">
+            <div class="section-heading">
+              <p class="section-label">Mental model</p>
+              <h2 id="model-title">เริ่มจาก <em>ข้อความ</em> ไปสู่คำถาม</h2>
+            </div>
+            <p>
+              อย่าเริ่มจากการจำชื่อ matcher ให้เริ่มจากสิ่งที่อยากรู้ก่อน
+              เมื่อให้ชื่อ <code>"Ada"</code> function ควรสร้างข้อความแบบไหน
+            </p>
+
+            <div class="flow-line" aria-label="ลำดับจาก input ไป output">
+              <div class="flow-item">
+                <span>input</span>
+                <code><span class="quote-mark" aria-hidden="true">“</span>Ada<span class="quote-mark" aria-hidden="true">”</span></code>
+              </div>
+              <span class="flow-arrow" aria-hidden="true">→</span>
+              <div class="flow-item flow-item-emphasis">
+                <span>function</span>
+                <code>greet(<span class="string-highlight">"Ada"</span>)</code>
+              </div>
+              <span class="flow-arrow" aria-hidden="true">→</span>
+              <div class="flow-item">
+                <span>output</span>
+                <code><span class="quote-mark" aria-hidden="true">“</span>Hello, Ada!<span class="quote-mark" aria-hidden="true">”</span></code>
+              </div>
+            </div>
+
+            <aside class="quiet-note">
+              <strong>คำถามมาก่อน matcher</strong>
+              <span>ถ้าต้องการรู้ว่าข้อความตรงทั้งประโยค ให้ถามเรื่อง exact value; ถ้าต้องการรู้ว่ามีบางส่วนอยู่ไหม ค่อยถามเรื่อง containment</span>
+            </aside>
+          </section>
+
+          <section class="lesson-section" id="aaa" aria-labelledby="aaa-title">
+            <div class="section-heading">
+              <p class="section-label">ทบทวนจากบท 02</p>
+              <h2 id="aaa-title">โครงเดิม<br /><em>คำถามใหม่</em></h2>
+            </div>
+            <p>
+              String lab ยังใช้ Arrange–Act–Assert เหมือนเดิม สิ่งที่เพิ่มเข้ามาคือการเลือกคำถาม
+              ให้ตรงกับลักษณะของข้อความที่กำลังตรวจ
+            </p>
+
+            <aside class="quiet-note">
+              <strong>Arrange → Act → Assert</strong>
+              <span>เตรียมข้อความ เรียก function แล้วเลือก matcher จากคำถาม เช่น “ตรงทั้งประโยคไหม?” หรือ “มีคำนี้อยู่ไหม?”</span>
+            </aside>
+
+            <div class="code-block code-block--light code-example">
+              <div class="code-heading">
+                <span>ตัวอย่าง</span>
+                <code>playground/01_greet.test.ts</code>
+              </div>
+              <pre><code><span class="syntax-comment">// Arrange: เตรียม input</span>
+<span class="syntax-keyword">const</span> name = <span class="syntax-string">"Ada"</span>;
+
+<span class="syntax-comment">// Act: เรียก function</span>
+<span class="syntax-keyword">const</span> result = <span class="syntax-function">greet</span>(name);
+
+<span class="syntax-comment">// Assert: ตรวจข้อความแบบตรงตัว</span>
+<span class="syntax-function">expect</span>(result).<span class="syntax-method">toBe</span>(<span class="syntax-string">"Hello, Ada!"</span>);</code></pre>
+            </div>
+
+            <p class="section-note">
+              ถ้าคำถามชัด assertion จะอ่านเหมือนประโยคสั้น ๆ และ failure จะช่วยบอกว่า
+              หลักฐานส่วนไหนยังไม่ตรง
+            </p>
+          </section>
+
+          <section class="lesson-section matcher-section" id="matchers" aria-labelledby="matcher-title">
+            <div class="section-heading">
+              <p class="section-label">เลือกหลักฐานให้ตรงคำถาม</p>
+              <h2 id="matcher-title">String matcher <em>field guide</em></h2>
+            </div>
+            <p>
+              matcher คือคำที่ต่อท้าย <code>expect(value)</code> เพื่อบอก Vitest ว่าเราต้องการตรวจข้อความแบบไหน
+              ชื่อ matcher ที่เหมาะที่สุดจึงขึ้นอยู่กับคำถาม ไม่ใช่ความเคยชิน
+            </p>
+
+            <div class="matcher-list">
+              <article class="lesson-card matcher-entry">
+                <div class="matcher-heading">
+                  <code>toBe</code>
+                  <span>exact value</span>
+                </div>
+                <div class="matcher-copy">
+                  <h3>ตรงทั้งข้อความ</h3>
+                  <p>ใช้เมื่อคำตอบที่คาดหวังต้องเหมือนกันทุกตัวอักษร รวมช่องว่างและเครื่องหมาย</p>
+                  <pre><code>expect(greet("Mina")).toBe("Hello, Mina!");</code></pre>
+                  <p class="matcher-question"><strong>คำถาม:</strong> ผลลัพธ์ต้องเป็นข้อความนี้พอดีใช่ไหม?</p>
+                </div>
+              </article>
+
+              <article class="lesson-card matcher-entry">
+                <div class="matcher-heading">
+                  <code>toContain</code>
+                  <span>substring</span>
+                </div>
+                <div class="matcher-copy">
+                  <h3>มีข้อความบางส่วนอยู่ข้างใน</h3>
+                  <p>ใช้เมื่อไม่จำเป็นต้องตรวจทั้งประโยค แค่ยืนยันว่าคำหรือข้อความย่อยที่สำคัญยังอยู่</p>
+                  <pre><code>expect(joinWords("Hello", "Vitest")).toContain("Vitest");</code></pre>
+                  <p class="matcher-question"><strong>คำถาม:</strong> ผลลัพธ์มีข้อความนี้อยู่ข้างในหรือไม่?</p>
+                </div>
+              </article>
+
+              <article class="lesson-card matcher-entry">
+                <div class="matcher-heading">
+                  <code>toHaveLength</code>
+                  <span>length</span>
+                </div>
+                <div class="matcher-copy">
+                  <h3>ยาวตามจำนวนที่คาด</h3>
+                  <p>ใช้เมื่อจำนวนตัวอักษรสำคัญกว่าข้อความแต่ละตัว เช่นข้อความที่ถูกทำซ้ำ</p>
+                  <pre><code>expect(repeatText("ha", 3)).toHaveLength(6);</code></pre>
+                  <p class="matcher-question"><strong>คำถาม:</strong> ผลลัพธ์มีความยาวเท่านี้หรือไม่?</p>
+                </div>
+              </article>
+
+              <article class="lesson-card lesson-card--featured matcher-entry">
+                <div class="matcher-heading">
+                  <code>toMatch</code>
+                  <span>pattern</span>
+                </div>
+                <div class="matcher-copy">
+                  <h3>มีรูปแบบที่กำหนด</h3>
+                  <p>ใช้เมื่อสนใจโครงสร้างของข้อความ โดยในบทนี้ pattern จะเตรียมไว้ให้แล้ว</p>
+                  <pre><code>const emailPattern = /^[a-z]+@[a-z]+\.[a-z]+$/;
+expect(formatEmail("alice", "example.com")).toMatch(emailPattern);</code></pre>
+                  <p class="matcher-question"><strong>จำไว้:</strong> บทนี้ฝึกเลือก <code>toMatch</code> ไม่ใช่การเขียน regex แบบเต็มรูปแบบ</p>
+                </div>
+              </article>
+
+              <article class="lesson-card matcher-entry">
+                <div class="matcher-heading">
+                  <code>.not.toContain</code>
+                  <span>absence</span>
+                </div>
+                <div class="matcher-copy">
+                  <h3>ไม่มีข้อความที่ไม่ควรเหลือ</h3>
+                  <p>เติม <code>.not</code> เมื่อต้องการยืนยันว่าผลลัพธ์ไม่พบข้อมูลบางส่วน</p>
+                  <pre><code>expect(redact("secret secret", "secret")).not.toContain("secret");</code></pre>
+                  <p class="matcher-question"><strong>คำถาม:</strong> ข้อความที่ต้องลบหายไปจากผลลัพธ์แล้วใช่ไหม?</p>
+                </div>
+              </article>
+            </div>
+
+            <aside class="rule-callout">
+              <strong>เลือกจากสิ่งที่อยากพิสูจน์</strong>
+              <p>
+                ถ้าอยากรู้ว่าเท่ากันทั้งประโยค ใช้ <code>toBe</code>;
+                ถ้าสนใจเพียงบางส่วน ใช้ <code>toContain</code>;
+                ถ้าสนใจโครงสร้าง ใช้ <code>toMatch</code>
+              </p>
+            </aside>
+          </section>
+
+          <section class="lesson-section failure-section" id="failure" aria-labelledby="failure-title">
+            <div class="section-heading">
+              <p class="section-label">เมื่อ test ไม่ผ่าน</p>
+              <h2 id="failure-title">Failure คือ <em>หลักฐาน</em></h2>
+            </div>
+            <p>
+              failure ไม่ได้บอกว่าเราทำพลาดทั้งหมด มันกำลังบอกว่า assertion ที่เขียนไว้
+              ยังไม่ตรงกับข้อความจริงที่ function คืนกลับมา
+            </p>
+
+            <div class="failure-reading">
+              <div class="lesson-panel lesson-panel--danger failure-output">
+                <div class="output-heading">
+                  <span class="failure-mark" aria-hidden="true">×</span>
+                  <strong>AssertionError: values do not match</strong>
+                </div>
+                <dl>
+                  <div>
+                    <dt>expected</dt>
+                    <dd>"Hello, Mina!"</dd>
+                  </div>
+                  <div>
+                    <dt>received</dt>
+                    <dd>"Hello Mina"</dd>
+                  </div>
+                </dl>
+              </div>
+
+              <ol class="failure-steps">
+                <li><strong>อ่าน expected</strong><span>เราเขียนว่าควรได้ข้อความอะไร</span></li>
+                <li><strong>อ่าน received</strong><span>function คืนข้อความอะไรจริง</span></li>
+                <li><strong>ย้อนกลับไปดูคำถาม</strong><span>input, function หรือ matcher ผิดตรงไหน</span></li>
+              </ol>
+            </div>
+          </section>
+
+          <section class="lesson-section readiness-section" aria-labelledby="readiness-title">
+            <div class="section-heading">
+              <p class="section-label">พร้อมเมื่อไหร่ ค่อยเริ่ม</p>
+              <h2 id="readiness-title">ลองตอบให้ได้<br /><em>3 คำถาม</em></h2>
+            </div>
+            <ol class="readiness-list">
+              <li>ถ้าต้องการตรวจทั้งข้อความกับแค่บางส่วน ควรใช้ matcher ต่างกันอย่างไร?</li>
+              <li>เมื่อสนใจความยาวหรือรูปแบบของ string ควรเลือก matcher ไหน?</li>
+              <li>ถ้า test fail, expected กับ received บอกอะไรเรา?</li>
+            </ol>
+            <p class="closing-note">ถ้าตอบได้แล้ว คุณพร้อมเริ่มฝึกเขียน test ของบท String Values</p>
+          </section>
+        </article>
+      </main>
+
+      <footer class="site-footer">
+        <span>Basic Vitest / 03 String Values</span>
+        <span>pre-lab reading</span>
+      </footer>
+    </div>
+  </body>
+</html>

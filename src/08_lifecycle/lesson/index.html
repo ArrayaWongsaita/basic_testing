@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="บทอ่านก่อนเริ่ม Lab ของ Vitest บทที่ 08: Lifecycle และ Test Isolation" />
+    <title>อ่านก่อนเริ่ม Lab — 08 / Lifecycle</title>
+    <link rel="stylesheet" href="../../styles/lesson.css" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body data-lesson="lifecycle">
+    <a class="skip-link" href="#main-content">ข้ามไปยังเนื้อหา</a>
+    <div class="page-shell">
+      <header class="site-header">
+        <a class="brand" href="#overview" aria-label="กลับไปด้านบน"><span class="brand-mark" aria-hidden="true">V</span><span><strong>Basic Vitest</strong><small>chapter 08 / pre-lab</small></span></a>
+        <span class="header-note">อ่านก่อนเริ่ม lab</span>
+      </header>
+      <main id="main-content">
+        <article class="lesson-document">
+          <section class="lesson-intro" id="overview" aria-labelledby="page-title">
+            <p class="eyebrow">08 / Lifecycle</p>
+            <h1 id="page-title">ทำให้ test<br /><em>ไม่พึ่งกันเอง</em></h1>
+            <p class="lead">จาก Async lab ที่รอผลลัพธ์ให้ถูกจังหวะ บทนี้จะพาไปควบคุม state ก่อนและหลัง test เพื่อให้แต่ละกรณีเริ่มจากบริบทที่อ่านได้และจบโดยไม่ทิ้งร่องรอย</p>
+            <p class="lesson-thesis"><span class="annotation-label">คำถามหลักของบทนี้</span><strong>สิ่งที่ test หนึ่งสร้างไว้ ควรมีผลต่อ test ถัดไปหรือไม่?</strong></p>
+          </section>
+          <nav class="lesson-nav" aria-label="สารบัญบทเรียน">
+            <a href="#mental-model">suite และ state</a>
+            <a href="#hooks">เลือกจังหวะ setup</a>
+            <a href="#grouping">จัดกลุ่มบริบท</a>
+            <a href="#failure">อ่าน failure</a>
+          </nav>
+          <section class="lesson-section learning-goals" aria-labelledby="goals-title">
+            <div class="section-heading"><p class="section-label">ก่อนลงมือเขียน</p><h2 id="goals-title">แยกให้เห็น<br /><em>ขอบเขต state</em></h2></div>
+            <div class="goal-list">
+              <div class="goal-item"><span class="goal-number">01</span><div><h3>ต่อ test</h3><p>ใช้ beforeEach หรือ afterEach เมื่อทุก test ต้องเริ่ม/จบด้วยสภาพเดียวกัน</p></div></div>
+              <div class="goal-item"><span class="goal-number">02</span><div><h3>ต่อ suite</h3><p>ใช้ beforeAll หรือ afterAll เมื่อ resource ใช้ร่วมกันทั้งกลุ่ม</p></div></div>
+              <div class="goal-item"><span class="goal-number">03</span><div><h3>ต่อบริบท</h3><p>ใช้ describe เพื่อทำให้เงื่อนไขของ test อ่านเป็นกลุ่มเดียวกัน</p></div></div>
+            </div>
+          </section>
+          <section class="lesson-section mental-model" id="mental-model" aria-labelledby="model-title">
+            <div class="section-heading"><p class="section-label">Mental model</p><h2 id="model-title">แต่ละ test ควรมี<br /><em>จุดเริ่มที่ชัด</em></h2></div>
+            <p>Lifecycle ไม่ได้ทำให้ assertion หายไป แต่ทำให้ข้อมูลรอบ assertion ถูกเตรียมและคืนสภาพอย่างตั้งใจ</p>
+            <div class="hook-timeline" aria-label="ลำดับ lifecycle">
+              <div class="hook-step"><span>beforeAll</span><strong>เปิด resource</strong></div>
+              <div class="hook-step hook-step--repeat"><span>beforeEach</span><strong>เตรียม state</strong></div>
+              <div class="hook-step hook-step--test"><span>test</span><strong>assert behavior</strong></div>
+              <div class="hook-step hook-step--repeat"><span>afterEach</span><strong>ล้าง state</strong></div>
+              <div class="hook-step"><span>afterAll</span><strong>ปิด resource</strong></div>
+            </div>
+            <aside class="quiet-note"><strong>ถามว่า state อยู่ระดับไหน</strong><span>ถ้า test ต้องเริ่มใหม่ทุกครั้ง ให้ใช้ per-test hook; ถ้า resource ใช้ร่วมกัน ให้ใช้ per-suite hook</span></aside>
+          </section>
+          <section class="lesson-section" id="hooks" aria-labelledby="hooks-title">
+            <div class="section-heading"><p class="section-label">เลือกจังหวะ setup</p><h2 id="hooks-title">เตรียมก่อน<br /><em>คืนสภาพหลัง</em></h2></div>
+            <div class="comparison-grid">
+              <article class="lesson-card lesson-card--featured"><h3>ทุก test</h3><pre><code>beforeEach(() =&gt; resetCart());
+afterEach(() =&gt; clearNotes());</code></pre><p>เหมาะกับ mutable state ที่ไม่ควรรั่ว</p></article>
+              <article class="lesson-card"><h3>ทั้ง suite</h3><pre><code>beforeAll(() =&gt; openConnection());
+afterAll(() =&gt; closeConnection());</code></pre><p>เหมาะกับ resource ที่เปิด/ปิดครั้งเดียว</p></article>
+            </div>
+          </section>
+          <section class="lesson-section" id="grouping" aria-labelledby="grouping-title">
+            <div class="section-heading"><p class="section-label">จัดกลุ่มคำถาม</p><h2 id="grouping-title">describe ทำให้<br /><em>บริบทมองเห็น</em></h2></div>
+            <p>เมื่อ behavior เดียวกันมีเงื่อนไขต่างกัน ใช้ <code>describe</code> จัดกลุ่มชื่อ context ให้ test อ่านเป็นเรื่องเดียวกัน ไม่ใช่สร้างกลุ่มเพียงเพื่อให้ไฟล์ดูซับซ้อน</p>
+            <div class="code-block code-block--light code-example">
+              <div class="code-heading"><span>ตัวอย่าง</span><code>playground/04_userPreferences.test.ts</code></div>
+              <pre><code><span class="syntax-function">describe</span>(<span class="syntax-string">"guest preferences"</span>, () =&gt; {
+  <span class="syntax-function">test</span>(<span class="syntax-string">"should not allow saving"</span>, () =&gt; {
+    <span class="syntax-function">expect</span>(<span class="syntax-function">getUserPreferences</span>(<span class="syntax-string">"guest"</span>))
+      .<span class="syntax-method">toMatchObject</span>({ canSave: <span class="syntax-keyword">false</span> });
+  });
+});</code></pre>
+            </div>
+          </section>
+          <section class="lesson-section failure-section" id="failure" aria-labelledby="failure-title">
+            <div class="section-heading"><p class="section-label">เมื่อ test ไม่ผ่าน</p><h2 id="failure-title">Failure อาจบอกว่า<br /><em>state รั่ว</em></h2></div>
+            <p>ถ้า test ผ่านเมื่อรันเดี่ยวแต่ fail เมื่อรันทั้งไฟล์ ให้สงสัย state ที่ test ก่อนหน้าทิ้งไว้ และดูว่า cleanup อยู่ใน hook ที่ทำงานจริงหรือไม่</p>
+            <div class="failure-reading">
+              <div class="lesson-panel lesson-panel--danger failure-output"><div class="output-heading"><span class="failure-mark" aria-hidden="true">×</span><strong>AssertionError: expected an empty store</strong></div><dl><div><dt>expected</dt><dd><code>[]</code></dd></div><div><dt>received</dt><dd><code>["old note"]</code></dd></div></dl></div>
+              <ol class="failure-steps"><li><strong>รันไฟล์ทั้งชุด</strong><span>อย่าเชื่อผลจากการรัน test เดียว</span></li><li><strong>หา state ร่วม</strong><span>มี array, Set หรือ module variable ค้างอยู่ไหม</span></li><li><strong>วาง cleanup ให้ถูก hook</strong><span>ทุก test ต้องเริ่มจาก state ที่คาดไว้</span></li></ol>
+            </div>
+          </section>
+          <section class="lesson-section readiness-section" aria-labelledby="readiness-title">
+            <div class="section-heading"><p class="section-label">พร้อมเมื่อไหร่ ค่อยเริ่ม</p><h2 id="readiness-title">ลองตอบให้ได้<br /><em>3 คำถาม</em></h2></div>
+            <ol class="readiness-list"><li>state แบบใดควร reset ด้วย <code>beforeEach</code>?</li><li>resource แบบใดเหมาะกับ <code>beforeAll</code> และ <code>afterAll</code>?</li><li>ถ้า test รันเดี่ยวผ่านแต่รันรวม fail ควรตรวจอะไรเป็นอันดับแรก?</li></ol>
+            <p class="closing-note">ถ้าตอบได้แล้ว คุณพร้อมเริ่มฝึกจัดการ Lifecycle ใน playground</p>
+          </section>
+        </article>
+      </main>
+      <footer class="site-footer"><span>Basic Vitest / 08 Lifecycle</span><span>pre-lab reading</span></footer>
+    </div>
+  </body>
+</html>

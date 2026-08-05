@@ -1,0 +1,19 @@
+@layer lesson.chapter {
+  .jwt-anatomy { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) auto minmax(0, 1fr); gap: 0.6rem; align-items: center; margin: 2rem 0; }
+  .jwt-anatomy div { display: grid; min-height: 6.3rem; padding: 1rem; align-content: center; gap: 0.35rem; border-top: 0.3rem solid var(--color-accent); background: var(--color-accent-soft); }
+  .jwt-anatomy .jwt-anatomy--verify { border-top-color: var(--color-warning); background: var(--color-warning-soft); }
+  .jwt-anatomy .jwt-anatomy--user { border-top-color: var(--color-success); background: var(--color-success-soft); }
+  .jwt-anatomy span, .auth-matrix-head, .auth-matrix > div > span:first-of-type { color: var(--color-muted); font-family: var(--font-mono); font-size: 0.7rem; text-transform: uppercase; }
+  .jwt-anatomy strong, .claim-grid code, .auth-matrix b { font-family: var(--font-mono); }
+  .jwt-anatomy small { color: var(--color-muted); }
+  .claim-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin: 1.7rem 0; }
+  .claim-grid code { color: var(--color-accent-strong); font-size: 1.2rem; font-weight: 700; }
+  .claim-grid h3 { margin: 0.7rem 0 0.4rem; }
+  .auth-matrix { display: grid; grid-template-columns: 1.4fr 1fr 1fr; margin: 1.7rem 0; border-top: var(--border-width) solid var(--color-line); border-left: var(--border-width) solid var(--color-line); }
+  .auth-matrix > div { display: contents; }
+  .auth-matrix > div > * { min-height: 3.4rem; margin: 0; padding: 0.75rem; display: flex; align-items: center; border-right: var(--border-width) solid var(--color-line); border-bottom: var(--border-width) solid var(--color-line); background: var(--color-surface); font-size: 0.82rem; }
+  .auth-matrix .auth-matrix-head > * { background: var(--color-accent-soft); font-weight: 700; }
+  .auth-matrix strong { font-family: var(--font-mono); font-size: 0.76rem; }
+  .auth-matrix b { color: var(--color-danger); }
+  @media (max-width: 700px) { .jwt-anatomy { grid-template-columns: 1fr; } .jwt-anatomy b { transform: rotate(90deg); text-align: center; } .claim-grid { grid-template-columns: 1fr; } .auth-matrix { grid-template-columns: 1.2fr 1fr 1fr; overflow-x: auto; } .auth-matrix > div > * { min-width: 7rem; } }
+}

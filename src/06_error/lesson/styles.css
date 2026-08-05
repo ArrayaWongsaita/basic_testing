@@ -1,0 +1,11 @@
+@layer lesson.chapter {
+  .error-flow { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin: 2rem 0; }
+  .error-state { display: grid; gap: 0.55rem; padding: 1.2rem; border: var(--border-width) solid var(--color-line); border-left: 0.3rem solid var(--color-success); background: var(--color-success-soft); }
+  .error-state--danger { border-left-color: var(--color-danger); background: var(--color-danger-soft); }
+  .error-state span { color: var(--color-muted); font-size: 0.78rem; font-weight: 700; text-transform: uppercase; }
+  .error-state strong { color: var(--color-ink); }
+  .error-branch { display: none; }
+  .comparison-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); gap: 1rem; margin-top: 1.7rem; }
+  .comparison-grid pre { margin: 1rem 0; color: var(--color-muted); font-size: 0.78rem; }
+  @media (max-width: 560px) { .error-flow { grid-template-columns: 1fr; } .error-branch { display: block; color: var(--color-danger); text-align: center; transform: rotate(90deg); } }
+}

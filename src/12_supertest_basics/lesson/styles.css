@@ -1,0 +1,15 @@
+@layer lesson.chapter {
+  .supertest-flow { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) auto minmax(0, 1fr); gap: 0.55rem; align-items: center; margin: 2rem 0; }
+  .request-chip { display: grid; min-height: 7rem; padding: 1rem; align-content: center; gap: 0.4rem; border-top: 0.3rem solid var(--color-accent); background: var(--color-accent-soft); }
+  .request-chip--app { border-top-color: var(--color-success); background: var(--color-success-soft); }
+  .request-chip--response { border-top-color: var(--color-warning); background: var(--color-warning-soft); }
+  .request-chip span { color: var(--color-muted); font-family: var(--font-mono); font-size: 0.7rem; font-weight: 700; letter-spacing: 0.08em; }
+  .request-chip strong { font-family: var(--font-mono); }
+  .request-chip small { color: var(--color-muted); }
+  .assertion-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin-top: 1.7rem; }
+  .assertion-grid h3 { margin-top: 0; }
+  .response-contract { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.5rem; margin-top: 1.2rem; }
+  .response-contract span { padding: 0.75rem; border-left: 0.2rem solid var(--color-accent); background: var(--color-surface); font-family: var(--font-mono); font-size: 0.78rem; }
+  .response-contract b { color: var(--color-accent-strong); }
+  @media (max-width: 680px) { .supertest-flow, .assertion-grid, .response-contract { grid-template-columns: 1fr; } .supertest-flow .flow-arrow { transform: rotate(90deg); text-align: center; } }
+}

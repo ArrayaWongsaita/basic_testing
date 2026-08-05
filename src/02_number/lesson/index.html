@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="บทอ่านก่อนเริ่ม Lab ของ Vitest บทที่ 02: Number Values, Arrange–Act–Assert และ Numeric Matchers"
+    />
+    <title>อ่านก่อนเริ่ม Lab — 02 / Number Values</title>
+    <link rel="stylesheet" href="../../styles/lesson.css" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body data-lesson="number">
+    <a class="skip-link" href="#main-content">ข้ามไปยังเนื้อหา</a>
+
+    <div class="page-shell">
+      <header class="site-header">
+        <a class="brand" href="#overview" aria-label="กลับไปด้านบน">
+          <span class="brand-mark" aria-hidden="true">V</span>
+          <span>
+            <strong>Basic Vitest</strong>
+            <small>chapter 02 / pre-lab</small>
+          </span>
+        </a>
+        <span class="header-note">อ่านก่อนเริ่ม lab</span>
+      </header>
+
+      <main id="main-content">
+        <article class="lesson-document">
+          <section class="lesson-intro" id="overview" aria-labelledby="page-title">
+            <p class="eyebrow">02 / Number Values</p>
+            <h1 id="page-title">เขียน test ให้รู้ว่า<br /><em>ตัวเลขถูกต้องอย่างไร</em></h1>
+            <p class="lead">
+              บทนี้พาเริ่มจากคำถามเล็ก ๆ ว่า เมื่อให้ input แบบนี้ function ควรตอบอะไร
+              แล้วเปลี่ยนคำตอบนั้นให้กลายเป็น assertion ที่อ่านง่ายและตรวจสอบได้
+            </p>
+
+            <p class="lesson-thesis">
+              <span class="annotation-label">คำถามหลักของบทนี้</span>
+              <strong>เรารู้ได้อย่างไรว่าคำตอบนี้ถูก?</strong>
+            </p>
+          </section>
+
+          <nav class="lesson-nav" aria-label="สารบัญบทเรียน">
+            <a href="#mental-model">คิดแบบ input → output</a>
+            <a href="#aaa">จัดโครง test</a>
+            <a href="#matchers">เลือก matcher</a>
+            <a href="#failure">อ่าน failure</a>
+          </nav>
+
+          <section class="lesson-section learning-goals" aria-labelledby="goals-title">
+            <div class="section-heading">
+              <p class="section-label">ก่อนลงมือเขียน</p>
+              <h2 id="goals-title">มองให้เห็น 3 อย่าง</h2>
+            </div>
+
+            <div class="goal-list">
+              <div class="goal-item">
+                <span class="goal-number">01</span>
+                <div>
+                  <h3>ผลลัพธ์</h3>
+                  <p>function รับ input แล้วคืนค่าอะไรกลับมาให้เราตรวจสอบ</p>
+                </div>
+              </div>
+              <div class="goal-item">
+                <span class="goal-number">02</span>
+                <div>
+                  <h3>ความสัมพันธ์</h3>
+                  <p>ค่าที่ได้เท่ากัน มากกว่า น้อยกว่า หรือใกล้เคียงกับที่คิดไว้</p>
+                </div>
+              </div>
+              <div class="goal-item">
+                <span class="goal-number">03</span>
+                <div>
+                  <h3>หลักฐาน</h3>
+                  <p>เมื่อ test fail ให้ดู expected และ received ก่อนเดาสาเหตุ</p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="lesson-section mental-model" id="mental-model" aria-labelledby="model-title">
+            <div class="section-heading">
+              <p class="section-label">Mental model</p>
+              <h2 id="model-title">เริ่มจาก <em>input</em> ไป <em>output</em></h2>
+            </div>
+            <p>
+              test ที่ดีไม่จำเป็นต้องซับซ้อน มันเพียงบันทึกคำถามเล็ก ๆ ว่าเมื่อให้ input แบบนี้
+              function ควรตอบกลับแบบไหน
+            </p>
+
+            <div class="flow-line" aria-label="ลำดับการคิดของ test">
+              <div class="flow-item">
+                <span>input</span>
+                <code>2, 3</code>
+              </div>
+              <span class="flow-arrow" aria-hidden="true">→</span>
+              <div class="flow-item flow-item-emphasis">
+                <span>function</span>
+                <code>add(2, 3)</code>
+              </div>
+              <span class="flow-arrow" aria-hidden="true">→</span>
+              <div class="flow-item">
+                <span>output</span>
+                <code>5</code>
+              </div>
+            </div>
+
+            <aside class="quiet-note">
+              <strong>จำง่าย ๆ</strong>
+              <span>ถ้ายังไม่รู้ว่ากำลังตรวจ output แบบไหน อย่าเพิ่งเลือก matcher ให้กลับมาดูคำถามของ function ก่อน</span>
+            </aside>
+          </section>
+
+          <section class="lesson-section" id="aaa" aria-labelledby="aaa-title">
+            <div class="section-heading">
+              <p class="section-label">วิธีคิดก่อนเขียน</p>
+              <h2 id="aaa-title">Arrange. Act. <em>Assert.</em></h2>
+            </div>
+            <p>
+              แบ่ง test ออกเป็นสามจังหวะ เพื่อให้เห็นชัดว่าเรากำลังเตรียมอะไร เรียกอะไร
+              และกำลังพิสูจน์อะไร
+            </p>
+
+            <div class="aaa-list">
+              <article class="lesson-card aaa-item">
+                <span class="step-number">1</span>
+                <div>
+                  <h3>Arrange</h3>
+                  <p>เตรียม input หรือข้อมูลที่อยากทดลองให้ชัดเจน</p>
+                </div>
+              </article>
+              <article class="lesson-card aaa-item">
+                <span class="step-number">2</span>
+                <div>
+                  <h3>Act</h3>
+                  <p>เรียก function แล้วเก็บผลลัพธ์ที่เกิดขึ้นจริง</p>
+                </div>
+              </article>
+              <article class="lesson-card aaa-item aaa-item-last">
+                <span class="step-number">3</span>
+                <div>
+                  <h3>Assert</h3>
+                  <p>ใช้ matcher บอกว่า “ถูก” คือแบบไหน</p>
+                </div>
+              </article>
+            </div>
+
+            <div class="code-block code-block--light code-example">
+              <div class="code-heading">
+                <span>ตัวอย่าง</span>
+                <code>playground/01_add.test.ts</code>
+              </div>
+              <pre><code><span class="syntax-comment">// Arrange: เตรียม input</span>
+<span class="syntax-keyword">const</span> num1 = <span class="syntax-number">2</span>;
+<span class="syntax-keyword">const</span> num2 = <span class="syntax-number">3</span>;
+
+<span class="syntax-comment">// Act: เรียก function</span>
+<span class="syntax-keyword">const</span> result = <span class="syntax-function">add</span>(num1, num2);
+
+<span class="syntax-comment">// Assert: ตรวจผลลัพธ์</span>
+<span class="syntax-function">expect</span>(result).<span class="syntax-method">toBe</span>(<span class="syntax-number">5</span>);</code></pre>
+            </div>
+
+            <p class="section-note">
+              ใน test สั้น ๆ อาจเขียนรวมเป็น <code>expect(add(2, 3)).toBe(5)</code> ได้
+              แต่การแยกสามจังหวะช่วยให้ผู้เริ่มต้นเห็นว่าแต่ละบรรทัดกำลังทำหน้าที่อะไร
+            </p>
+          </section>
+
+          <section class="lesson-section matcher-section" id="matchers" aria-labelledby="matcher-title">
+            <div class="section-heading">
+              <p class="section-label">เลือกหลักฐานให้ตรงคำถาม</p>
+              <h2 id="matcher-title">Matcher <em>field guide</em></h2>
+            </div>
+            <p>
+              matcher คือคำที่ต่อท้าย <code>expect(value)</code> เพื่อบอก Vitest ว่าเราต้องการตรวจ
+              ความสัมพันธ์แบบไหน เลือก matcher จากคำถามที่อยากพิสูจน์ ไม่ใช่จากชื่อที่จำได้
+            </p>
+
+            <div class="matcher-list">
+              <article class="lesson-card matcher-entry">
+                <div class="matcher-heading">
+                  <code>toBe</code>
+                  <span>exact value</span>
+                </div>
+                <div class="matcher-copy">
+                  <h3>ค่าต้องเท่ากันแบบตรง ๆ</h3>
+                  <p>ใช้เมื่อคำตอบที่คาดหวังเป็นค่าที่ชัดเจน เช่น การบวกจำนวนเต็ม</p>
+                  <pre><code>expect(add(2, 3)).toBe(5);</code></pre>
+                  <p class="matcher-question"><strong>คำถาม:</strong> ผลลัพธ์ต้องตรงกับค่านี้พอดีใช่ไหม?</p>
+                </div>
+              </article>
+
+              <article class="lesson-card matcher-entry">
+                <div class="matcher-heading">
+                  <code>toBeGreaterThan</code>
+                  <span>comparison</span>
+                </div>
+                <div class="matcher-copy">
+                  <h3>ค่าต้องมากกว่า</h3>
+                  <p>ใช้เมื่อสนใจว่าผลลัพธ์อยู่สูงกว่าเกณฑ์ที่กำหนด</p>
+                  <pre><code>expect(subtract(10, 5)).toBeGreaterThan(0);</code></pre>
+                  <p class="matcher-question"><strong>คำถาม:</strong> ผลลัพธ์มากกว่าเกณฑ์นี้หรือไม่?</p>
+                </div>
+              </article>
+
+              <article class="lesson-card matcher-entry">
+                <div class="matcher-heading">
+                  <code>toBeLessThan</code>
+                  <span>comparison</span>
+                </div>
+                <div class="matcher-copy">
+                  <h3>ค่าต้องน้อยกว่า</h3>
+                  <p>ใช้เมื่อผลลัพธ์ควรอยู่ต่ำกว่าเกณฑ์ที่กำหนด</p>
+                  <pre><code>expect(add(-2, -3)).toBeLessThan(0);</code></pre>
+                  <p class="matcher-question"><strong>คำถาม:</strong> ผลลัพธ์น้อยกว่าเกณฑ์นี้หรือไม่?</p>
+                </div>
+              </article>
+
+              <article class="lesson-card matcher-entry">
+                <div class="matcher-heading">
+                  <code>toBeGreaterThanOrEqual</code>
+                  <span>boundary</span>
+                </div>
+                <div class="matcher-copy">
+                  <h3>ค่าต้องมากกว่าหรือเท่ากับ</h3>
+                  <p>ใช้เมื่อค่าที่เท่ากับขอบเขตก็ถือว่าผ่านด้วย</p>
+                  <pre><code>expect(add(0, 7)).toBeGreaterThanOrEqual(7);</code></pre>
+                  <p class="matcher-question"><strong>คำถาม:</strong> ผลลัพธ์ผ่านขอบเขตขั้นต่ำหรือไม่?</p>
+                </div>
+              </article>
+
+              <article class="lesson-card matcher-entry">
+                <div class="matcher-heading">
+                  <code>toBeLessThanOrEqual</code>
+                  <span>boundary</span>
+                </div>
+                <div class="matcher-copy">
+                  <h3>ค่าต้องน้อยกว่าหรือเท่ากับ</h3>
+                  <p>ใช้เมื่อค่าที่เท่ากับขอบเขตก็ยังถือว่าผ่าน</p>
+                  <pre><code>expect(modulo(2, 5)).toBeLessThanOrEqual(2);</code></pre>
+                  <p class="matcher-question"><strong>คำถาม:</strong> ผลลัพธ์ไม่เกินขอบเขตสูงสุดหรือไม่?</p>
+                </div>
+              </article>
+
+              <article class="lesson-card lesson-card--featured matcher-entry">
+                <div class="matcher-heading">
+                  <code>toBeCloseTo</code>
+                  <span>decimal</span>
+                </div>
+                <div class="matcher-copy">
+                  <h3>ค่าประมาณพอไหม?</h3>
+                  <p>ใช้กับผลลัพธ์ทศนิยมที่อาจมีความคลาดเคลื่อนเล็กน้อยจากการคำนวณ</p>
+                  <pre><code>expect(divide(10, 3)).toBeCloseTo(3.333);</code></pre>
+                  <p class="matcher-question"><strong>จำไว้:</strong> อย่าใช้ <code>toBe</code> กับผลลัพธ์ทศนิยมที่คำนวณแล้ว</p>
+                </div>
+              </article>
+
+              <article class="lesson-card matcher-entry">
+                <div class="matcher-heading">
+                  <code>toBeTypeOf</code>
+                  <span>runtime</span>
+                </div>
+                <div class="matcher-copy">
+                  <h3>ผลลัพธ์เป็นชนิดข้อมูลอะไร</h3>
+                  <p>ใช้ตรวจชนิดของค่าที่คืนกลับมาขณะ runtime ว่าเป็น <code>number</code></p>
+                  <pre><code>expect(add(1, 2)).toBeTypeOf("number");</code></pre>
+                  <p class="matcher-question"><strong>ขอบเขตบทนี้:</strong> ตรวจ output อย่างง่าย ไม่ใช่ runtime validation</p>
+                </div>
+              </article>
+
+              <article class="lesson-card matcher-entry">
+                <div class="matcher-heading">
+                  <code>.not</code>
+                  <span>negative</span>
+                </div>
+                <div class="matcher-copy">
+                  <h3>ค่าต้องไม่ตรงกับเงื่อนไขนี้</h3>
+                  <p>เติม <code>.not</code> หน้า matcher เมื่อต้องการยืนยันสิ่งที่ไม่ควรเกิด</p>
+                  <pre><code>expect(divide(10, 2)).not.toBe(6);</code></pre>
+                  <p class="matcher-question"><strong>คำถาม:</strong> ผลลัพธ์ไม่ใช่ค่านี้ใช่ไหม?</p>
+                </div>
+              </article>
+            </div>
+
+            <aside class="rule-callout">
+              <strong>ทศนิยมเป็นกรณีพิเศษ</strong>
+              <p>
+                <code>0.1 + 0.2</code> อาจไม่ได้ถูกเก็บเป็น <code>0.3</code> แบบตรงตัว
+                ดังนั้นเมื่อเราต้องการตรวจค่าประมาณ ให้ใช้
+                <code>expect(0.1 + 0.2).toBeCloseTo(0.3)</code>
+              </p>
+            </aside>
+          </section>
+
+          <section class="lesson-section failure-section" id="failure" aria-labelledby="failure-title">
+            <div class="section-heading">
+              <p class="section-label">เมื่อ test ไม่ผ่าน</p>
+              <h2 id="failure-title">Failure คือ <em>หลักฐาน</em></h2>
+            </div>
+            <p>
+              failure ไม่ได้บอกว่าเราทำพลาดทั้งหมด มันกำลังบอกว่าหลักฐานที่เราเขียนไว้
+              ยังไม่ตรงกับผลลัพธ์จริงของ function
+            </p>
+
+            <div class="failure-reading">
+              <div class="lesson-panel lesson-panel--danger failure-output">
+                <div class="output-heading">
+                  <span class="failure-mark" aria-hidden="true">×</span>
+                  <strong>AssertionError: values do not match</strong>
+                </div>
+                <dl>
+                  <div>
+                    <dt>expected</dt>
+                    <dd>6</dd>
+                  </div>
+                  <div>
+                    <dt>received</dt>
+                    <dd>5</dd>
+                  </div>
+                </dl>
+              </div>
+
+              <ol class="failure-steps">
+                <li><strong>อ่าน expected</strong><span>เราเขียนว่าควรได้อะไร</span></li>
+                <li><strong>อ่าน received</strong><span>function คืนค่าอะไรจริง</span></li>
+                <li><strong>ย้อนกลับไปดูคำถาม</strong><span>input, function หรือ matcher ผิดตรงไหน</span></li>
+              </ol>
+            </div>
+          </section>
+
+          <section class="lesson-section readiness-section" aria-labelledby="readiness-title">
+            <div class="section-heading">
+              <p class="section-label">พร้อมเมื่อไหร่ ค่อยเริ่ม</p>
+              <h2 id="readiness-title">ลองตอบให้ได้<br /><em>3 คำถาม</em></h2>
+            </div>
+            <ol class="readiness-list">
+              <li>Arrange, Act และ Assert อยู่ตรงไหนใน test หนึ่งชุด?</li>
+              <li>matcher ไหนตอบคำถามของ output นี้ได้ตรงที่สุด?</li>
+              <li>ถ้า test fail, expected กับ received บอกอะไรเรา?</li>
+            </ol>
+            <p class="closing-note">ถ้าตอบได้แล้ว คุณพร้อมเริ่มฝึกเขียน test ของบท Number Values</p>
+          </section>
+        </article>
+      </main>
+
+      <footer class="site-footer">
+        <span>Basic Vitest / 02 Number Values</span>
+        <span>pre-lab reading</span>
+      </footer>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,7 @@
+scripts
+node_modules
+docs
+.agents
+AGENTS.md
+CONTEXT.md
+skills-lock.json

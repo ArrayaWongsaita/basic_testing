@@ -1,0 +1,65 @@
+@layer lesson.chapter {
+  .array-specimen {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    width: min(100%, 38rem);
+    margin: 1.8rem 0;
+    padding: 0.8rem 1rem;
+    overflow-x: auto;
+    background: var(--color-accent-soft);
+    border: var(--border-width) solid var(--color-line);
+    border-radius: var(--radius-sm);
+  }
+
+  .array-bracket {
+    color: var(--color-accent);
+    font-family: var(--font-mono);
+    font-size: 1.5rem;
+    font-weight: 700;
+  }
+
+  .array-cell {
+    display: inline-grid;
+    min-width: 4.8rem;
+    padding: 0.5rem 0.7rem;
+    place-items: center;
+    background: var(--color-surface);
+    border: var(--border-width) solid var(--color-line-strong);
+    border-radius: var(--radius-sm);
+  }
+
+  .array-cell code {
+    color: var(--color-accent-strong);
+    white-space: nowrap;
+  }
+
+  .array-separator {
+    color: var(--color-muted);
+    font-family: var(--font-mono);
+  }
+
+  .array-comparison {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+    gap: 1rem;
+    margin: 1.7rem 0;
+  }
+
+  .array-comparison-label {
+    margin-bottom: 1rem;
+    color: var(--color-muted);
+    font-size: 0.78rem;
+    font-weight: 700;
+  }
+
+  .array-comparison .array-specimen {
+    width: 100%;
+    margin: 0 0 1rem;
+  }
+
+  .array-comparison pre {
+    color: var(--color-muted);
+    font-size: 0.78rem;
+  }
+}

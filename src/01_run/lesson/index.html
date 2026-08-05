@@ -1,0 +1,376 @@
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="บทอ่านก่อนเริ่ม Lab ของ Vitest บทที่ 01: Run modes และการเลือกเป้าหมายการรัน"
+    />
+    <title>อ่านก่อนเริ่ม Lab — 01 / Run modes</title>
+    <link rel="stylesheet" href="../../styles/lesson.css" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body data-lesson="run">
+    <a class="skip-link" href="#main-content">ข้ามไปยังเนื้อหา</a>
+
+    <div class="page-shell">
+      <header class="site-header">
+        <a class="brand" href="#overview" aria-label="กลับไปด้านบน">
+          <span class="brand-mark" aria-hidden="true">V</span>
+          <span>
+            <strong>Basic Vitest</strong>
+            <small>chapter 01 / pre-lab</small>
+          </span>
+        </a>
+        <span class="header-note">terminal first</span>
+      </header>
+
+      <main id="main-content">
+        <article class="lesson-document">
+          <section class="lesson-intro" id="overview" aria-labelledby="page-title">
+            <p class="eyebrow">01 / Run modes</p>
+            <h1 id="page-title">สั่งให้ test ทำงาน<br /><em>แบบที่คุณต้องการ</em></h1>
+            <p class="lead">
+              test ชุดเดียวกันอาจต้องรันต่างกันในแต่ละจังหวะ บางครั้งเราอยากเห็นผลทันทีที่แก้ไฟล์
+              บางครั้งอยากตรวจครั้งเดียว หรืออยากเลือกดูแค่ test ที่กำลังสนใจ
+            </p>
+
+            <div class="lesson-panel lesson-panel--dark terminal-window" aria-label="ตัวอย่างคำสั่งรัน test">
+              <div class="terminal-topbar">
+                <span class="terminal-lights" aria-hidden="true">
+                  <i></i><i></i><i></i>
+                </span>
+                <span class="terminal-title">basic-vitest / run</span>
+                <span class="terminal-status"><span></span> ready</span>
+              </div>
+              <div class="terminal-body">
+                <div class="terminal-command">
+                  <span class="terminal-prompt" aria-hidden="true">$</span>
+                  <code>pnpm test:01:run</code>
+                  <span class="terminal-cursor" aria-hidden="true"></span>
+                </div>
+                <div class="terminal-output">
+                  <span class="output-check" aria-hidden="true">✓</span>
+                  <span>3 tests passed</span>
+                  <span class="output-path">src/01_run</span>
+                </div>
+              </div>
+              <div class="terminal-caption">
+                <span><b>mode</b> run once</span>
+                <span><b>target</b> 01_run</span>
+                <span><b>result</b> passed</span>
+              </div>
+            </div>
+
+            <p class="lesson-thesis">
+              <span class="annotation-label">คำถามหลักของบทนี้</span>
+              <strong>เราจะเลือก mode และ target ให้ตรงกับสิ่งที่อยากรู้ได้อย่างไร?</strong>
+            </p>
+          </section>
+
+          <nav class="lesson-nav" aria-label="สารบัญบทเรียน">
+            <a href="#mental-model">คิดแบบ command</a>
+            <a href="#modes">เลือกรูปแบบ</a>
+            <a href="#targets">เลือกเป้าหมาย</a>
+            <a href="#output">อ่านผลลัพธ์</a>
+          </nav>
+
+          <section class="lesson-section learning-goals" aria-labelledby="goals-title">
+            <div class="section-heading">
+              <p class="section-label">ก่อนเปิด terminal</p>
+              <h2 id="goals-title">มองให้เห็น 3 อย่าง</h2>
+            </div>
+
+            <div class="goal-list">
+              <div class="goal-item">
+                <span class="goal-number">01</span>
+                <div>
+                  <h3>Mode</h3>
+                  <p>ต้องการให้ test รอการแก้ไฟล์ หรือรันครั้งเดียวแล้วจบ?</p>
+                </div>
+              </div>
+              <div class="goal-item">
+                <span class="goal-number">02</span>
+                <div>
+                  <h3>Target</h3>
+                  <p>ต้องการดูทั้งโปรเจกต์ บทเรียนหนึ่งโฟลเดอร์ ไฟล์เดียว หรือ test หนึ่งชื่อ?</p>
+                </div>
+              </div>
+              <div class="goal-item">
+                <span class="goal-number">03</span>
+                <div>
+                  <h3>Evidence</h3>
+                  <p>ผลลัพธ์บอกอะไรเรา และถ้า fail ควรอ่านบรรทัดไหนก่อน?</p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="lesson-section mental-model" id="mental-model" aria-labelledby="model-title">
+            <div class="section-heading">
+              <p class="section-label">Mental model</p>
+              <h2 id="model-title">ทุก command มี<br /><em>คำถามของมัน</em></h2>
+            </div>
+            <p>
+              อย่าจำ command เป็นก้อนเดียว ให้แยกมันออกเป็นส่วน ๆ แล้วถามว่าแต่ละส่วนกำลังบอก Vitest
+              เรื่องอะไร
+            </p>
+
+            <div class="command-anatomy" aria-label="ส่วนประกอบของ command">
+              <div class="command-line">
+                <span class="command-prompt">$</span>
+                <code>pnpm test:01:run</code>
+              </div>
+              <div class="anatomy-labels">
+                <div>
+                  <span class="anatomy-line"></span>
+                  <strong>package script</strong>
+                  <small>ชื่อทางลัดของ repo</small>
+                </div>
+                <div>
+                  <span class="anatomy-line"></span>
+                  <strong>mode</strong>
+                  <small>run ครั้งเดียว</small>
+                </div>
+                <div>
+                  <span class="anatomy-line"></span>
+                  <strong>target</strong>
+                  <small>บท 01_</small>
+                </div>
+              </div>
+            </div>
+
+            <aside class="quiet-note">
+              <strong>จำง่าย ๆ</strong>
+              <span>เปลี่ยน mode เมื่ออยากเปลี่ยนจังหวะ เปลี่ยน target เมื่ออยากเปลี่ยนขอบเขต</span>
+            </aside>
+          </section>
+
+          <section class="lesson-section modes-section" id="modes" aria-labelledby="modes-title">
+            <div class="section-heading">
+              <p class="section-label">01 / เปลี่ยนจังหวะ</p>
+              <h2 id="modes-title">เลือก <em>mode</em> ให้ตรงกับงาน</h2>
+            </div>
+            <p>
+              ในบทนี้มีสอง mode ที่ใช้บ่อยที่สุด: mode สำหรับพัฒนางานไปพร้อมกับการแก้ไฟล์
+              และ mode สำหรับตรวจให้จบในครั้งเดียว
+            </p>
+
+            <div class="mode-list">
+              <article class="lesson-card lesson-card--success mode-card">
+                <div class="mode-card-head">
+                  <span class="mode-index">A</span>
+                  <div>
+                    <p class="mode-kicker">ระหว่างกำลังเขียน</p>
+                    <h3>Watch mode</h3>
+                  </div>
+                  <span class="mode-badge mode-badge-live"><span></span>รอการเปลี่ยนแปลง</span>
+                </div>
+                <p>
+                  ใช้เมื่อกำลังแก้ code และอยากให้ Vitest รัน test ที่เกี่ยวข้องให้อีกครั้งโดยอัตโนมัติ
+                </p>
+                <div class="code-block">
+                  <span class="code-label">command</span>
+                  <code><b>$</b> pnpm test:01</code>
+                </div>
+                <div class="mode-footnote">
+                  <span class="key-hint">r</span>
+                  <span>รันใหม่ทันที</span>
+                  <span class="key-hint">q</span>
+                  <span>ออกจาก watch</span>
+                </div>
+              </article>
+
+              <article class="lesson-card lesson-card--accent mode-card">
+                <div class="mode-card-head">
+                  <span class="mode-index">B</span>
+                  <div>
+                    <p class="mode-kicker">เมื่อต้องการคำตอบตอนนี้</p>
+                    <h3>One-off run</h3>
+                  </div>
+                  <span class="mode-badge">จบแล้วออก</span>
+                </div>
+                <p>
+                  ใช้เมื่อต้องการตรวจผลลัพธ์หนึ่งครั้ง เช่น ก่อนส่งงาน หรือเมื่อต้องการดูผลแบบไม่ค้าง terminal
+                </p>
+                <div class="code-block">
+                  <span class="code-label">command</span>
+                  <code><b>$</b> pnpm test:01:run</code>
+                </div>
+                <div class="mode-footnote mode-footnote-result">
+                  <span class="result-dot" aria-hidden="true"></span>
+                  <span>รันเสร็จแล้วคืน prompt ให้เรา</span>
+                </div>
+              </article>
+            </div>
+
+            <aside class="rule-callout">
+              <strong>ต่างกันที่จังหวะ ไม่ใช่ test</strong>
+              <p>
+                ทั้งสอง command ยังรัน test เดิมใน <code>src/01_run</code> ความต่างคือ watch จะอยู่รอ
+                ส่วน one-off run จะทำงานแล้วจบ
+              </p>
+            </aside>
+          </section>
+
+          <section class="lesson-section targets-section" id="targets" aria-labelledby="targets-title">
+            <div class="section-heading">
+              <p class="section-label">02 / เปลี่ยนขอบเขต</p>
+              <h2 id="targets-title">เลือก <em>target</em> ให้เล็กลง</h2>
+            </div>
+            <p>
+              เมื่อโปรเจกต์โตขึ้น เราไม่จำเป็นต้องรันทุกอย่างเสมอไป เริ่มจากขอบเขตใหญ่ก่อน
+              แล้วค่อยเจาะให้ตรงกับคำถามที่กำลังตรวจ
+            </p>
+
+            <div class="target-list">
+              <article class="target-entry">
+                <div class="target-marker">ALL</div>
+                <div class="target-copy">
+                  <h3>ทั้งโปรเจกต์</h3>
+                  <p>ดูภาพรวมของทุกบทและทุก test ที่ถูกค้นพบ</p>
+                  <code class="target-command">$ pnpm test:run</code>
+                </div>
+              </article>
+
+              <article class="target-entry target-entry-active">
+                <div class="target-marker">DIR</div>
+                <div class="target-copy">
+                  <h3>โฟลเดอร์ของบท</h3>
+                  <p>ดูเฉพาะ test ที่อยู่ในบท 01_ โดยตรง</p>
+                  <code class="target-command">$ pnpm exec vitest run src/01_run</code>
+                </div>
+              </article>
+
+              <article class="target-entry">
+                <div class="target-marker">FILE</div>
+                <div class="target-copy">
+                  <h3>ไฟล์เดียว</h3>
+                  <p>เจาะไปที่ไฟล์ตัวอย่างของบทนี้</p>
+                  <code class="target-command">$ pnpm exec vitest run src/01_run/sum.test.ts</code>
+                </div>
+              </article>
+
+              <article class="target-entry">
+                <div class="target-marker">NAME</div>
+                <div class="target-copy">
+                  <h3>ชื่อ test</h3>
+                  <p>เลือกเฉพาะ test ที่ชื่อมีคำว่า <code>negative</code></p>
+                  <code class="target-command">$ pnpm exec vitest run src/01_run/sum.test.ts -t "negative"</code>
+                </div>
+              </article>
+            </div>
+
+            <div class="scope-ruler" aria-hidden="true">
+              <span>ทั้งโปรเจกต์</span>
+              <span class="scope-line"></span>
+              <span>แคบลง</span>
+            </div>
+
+            <p class="section-note">
+              path ที่ส่งให้ Vitest ทำหน้าที่เป็น run target ส่วน <code>-t</code> คือ test-name filter
+              ที่กรองจากชื่อ test
+            </p>
+          </section>
+
+          <section class="lesson-section output-section" id="output" aria-labelledby="output-title">
+            <div class="section-heading">
+              <p class="section-label">03 / อ่านหลักฐาน</p>
+              <h2 id="output-title">ดูผลลัพธ์ก่อน<br /><em>เดาสาเหตุ</em></h2>
+            </div>
+            <p>
+              command ที่ดีไม่ได้แค่ทำให้ test รัน แต่ช่วยให้เราตอบคำถามได้เร็วขึ้น เมื่อหน้าจอหยุดแล้ว
+              ให้เริ่มอ่านจากสถานะรวมและจำนวน test ก่อน
+            </p>
+
+            <div class="output-grid">
+              <div class="lesson-card lesson-card--success output-card">
+                <div class="output-card-head">
+                  <span class="output-icon" aria-hidden="true">✓</span>
+                  <div>
+                    <span class="output-label">ผ่าน</span>
+                    <strong>ทุก test ที่เลือกทำงานสำเร็จ</strong>
+                  </div>
+                </div>
+                <pre><code>Test Files  1 passed (1)
+Tests       3 passed (3)</code></pre>
+                <p>ถ้าเห็นจำนวน <code>passed</code> ตรงกับสิ่งที่เลือกไว้ ก็ไปต่อได้</p>
+              </div>
+
+              <div class="lesson-card lesson-card--danger output-card">
+                <div class="output-card-head">
+                  <span class="output-icon" aria-hidden="true">×</span>
+                  <div>
+                    <span class="output-label">ไม่ผ่าน</span>
+                    <strong>อ่าน expected กับ received</strong>
+                  </div>
+                </div>
+                <pre><code>Expected: 5
+Received: 3</code></pre>
+                <p>ค่าที่คาดหวังกับค่าที่ได้จริงไม่ตรงกัน ให้ย้อนกลับไปดู input และ function</p>
+              </div>
+            </div>
+
+            <ol class="failure-steps">
+              <li><strong>ดู mode</strong><span>เราอยู่ใน watch หรือ run ครั้งเดียว?</span></li>
+              <li><strong>ดู target</strong><span>ผลที่เห็นมาจากทั้งโปรเจกต์หรือไฟล์ที่เลือก?</span></li>
+              <li><strong>ดู evidence</strong><span>test ไหนผ่าน และ test ไหนบอกความผิดปกติ?</span></li>
+            </ol>
+          </section>
+
+          <section class="lesson-section checklist-section" id="checklist" aria-labelledby="checklist-title">
+            <div class="section-heading">
+              <p class="section-label">ลองรันด้วยตัวเอง</p>
+              <h2 id="checklist-title">สาม command<br /><em>ก่อนเริ่มบทถัดไป</em></h2>
+            </div>
+            <ol class="checklist">
+              <li>
+                <span class="check-box" aria-hidden="true"></span>
+                <div>
+                  <strong>รันบท 01 แบบครั้งเดียว</strong>
+                  <code>$ pnpm test:01:run</code>
+                  <p>ควรเห็น 3 tests passed แล้ว terminal คืน prompt</p>
+                </div>
+              </li>
+              <li>
+                <span class="check-box" aria-hidden="true"></span>
+                <div>
+                  <strong>เลือกเฉพาะ test ที่มีคำว่า negative</strong>
+                  <code>$ pnpm exec vitest run src/01_run/sum.test.ts -t "negative"</code>
+                  <p>ควรเห็นเฉพาะ 1 test ที่ทำงาน</p>
+                </div>
+              </li>
+              <li>
+                <span class="check-box" aria-hidden="true"></span>
+                <div>
+                  <strong>เปิด watch mode แล้วลองกด r กับ q</strong>
+                  <code>$ pnpm test:01</code>
+                  <p>กด <kbd>r</kbd> เพื่อรันใหม่ และ <kbd>q</kbd> เพื่อออก</p>
+                </div>
+              </li>
+            </ol>
+          </section>
+
+          <section class="lesson-section readiness-section" aria-labelledby="readiness-title">
+            <div class="section-heading">
+              <p class="section-label">พร้อมเมื่อไหร่ ค่อยเริ่ม</p>
+              <h2 id="readiness-title">ลองตอบให้ได้<br /><em>3 คำถาม</em></h2>
+            </div>
+            <ol class="readiness-list">
+              <li>ถ้ากำลังแก้ไฟล์และอยากเห็นผลซ้ำอัตโนมัติ ควรเลือก mode ไหน?</li>
+              <li>ถ้าต้องการดูเฉพาะ test ที่ชื่อมีคำว่า <code>negative</code> ต้องเพิ่มอะไร?</li>
+              <li>เมื่อ test fail ควรเริ่มอ่านจาก mode, target หรือ evidence ตรงไหน?</li>
+            </ol>
+            <p class="closing-note">ถ้าตอบได้แล้ว คุณพร้อมเริ่มฝึกเขียน test ในบท Number Values</p>
+          </section>
+        </article>
+      </main>
+
+      <footer class="site-footer">
+        <span>Basic Vitest / 01 Run modes</span>
+        <span>pre-lab reading</span>
+      </footer>
+    </div>
+  </body>
+</html>

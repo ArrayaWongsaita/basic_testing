@@ -1,0 +1,12 @@
+@layer lesson.chapter {
+  .quote-mark {
+    color: var(--color-accent);
+    font-family: var(--font-display);
+    font-size: 1.3em;
+    font-weight: 700;
+  }
+
+  .string-highlight {
+    color: var(--color-accent-strong);
+  }
+}

@@ -1,0 +1,11 @@
+@layer lesson.chapter {
+  .hook-timeline { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0.35rem; margin: 2rem 0; }
+  .hook-step { display: grid; min-height: 6rem; padding: 0.8rem 0.55rem; align-content: center; gap: 0.4rem; background: var(--color-accent-soft); border-top: 0.25rem solid var(--color-accent); text-align: center; }
+  .hook-step--repeat { background: var(--color-warning-soft); border-top-color: var(--color-warning); }
+  .hook-step--test { color: var(--color-success); background: var(--color-success-soft); border-top-color: var(--color-success); }
+  .hook-step span { color: var(--color-muted); font-family: var(--font-mono); font-size: 0.7rem; }
+  .hook-step strong { font-size: 0.82rem; line-height: 1.35; }
+  .comparison-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: 1rem; margin-top: 1.7rem; }
+  .comparison-grid pre { margin: 1rem 0; color: var(--color-muted); font-size: 0.78rem; }
+  @media (max-width: 620px) { .hook-timeline { grid-template-columns: 1fr; } }
+}

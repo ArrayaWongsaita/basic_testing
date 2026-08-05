@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="บทอ่านก่อนเริ่ม Lab ของ Vitest บทที่ 04: Array Values และ Array Matchers"
+    />
+    <title>อ่านก่อนเริ่ม Lab — 04 / Array Values</title>
+    <link rel="stylesheet" href="../../styles/lesson.css" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body data-lesson="array">
+    <a class="skip-link" href="#main-content">ข้ามไปยังเนื้อหา</a>
+
+    <div class="page-shell">
+      <header class="site-header">
+        <a class="brand" href="#overview" aria-label="กลับไปด้านบน">
+          <span class="brand-mark" aria-hidden="true">V</span>
+          <span>
+            <strong>Basic Vitest</strong>
+            <small>chapter 04 / pre-lab</small>
+          </span>
+        </a>
+        <span class="header-note">อ่านก่อนเริ่ม lab</span>
+      </header>
+
+      <main id="main-content">
+        <article class="lesson-document">
+          <section class="lesson-intro" id="overview" aria-labelledby="page-title">
+            <p class="eyebrow">04 / Array Values</p>
+            <h1 id="page-title">ตรวจรายการให้เห็น<br /><em>ทั้งชุดและลำดับ</em></h1>
+            <p class="lead">
+              จาก String lab ที่เราถามคำถามกับข้อความหนึ่งค่า บทนี้จะพาไปดู output ที่มีสมาชิกหลายค่า
+              และฝึกเลือกคำถามให้ตรงกับรายการที่ function คืนกลับมา
+            </p>
+
+            <p class="lesson-thesis">
+              <span class="annotation-label">คำถามหลักของบทนี้</span>
+              <strong>ถ้าผลลัพธ์เป็นรายการ เราควรถามอะไรจากมัน?</strong>
+            </p>
+          </section>
+
+          <nav class="lesson-nav" aria-label="สารบัญบทเรียน">
+            <a href="#mental-model">มองรายการเป็นค่า</a>
+            <a href="#ordered-value">ดูทั้งชุดและลำดับ</a>
+            <a href="#matchers">เลือก matcher</a>
+            <a href="#failure">อ่าน failure</a>
+          </nav>
+
+          <section class="lesson-section learning-goals" aria-labelledby="goals-title">
+            <div class="section-heading">
+              <p class="section-label">ก่อนลงมือเขียน</p>
+              <h2 id="goals-title">มองให้เห็น 3 อย่าง</h2>
+            </div>
+
+            <div class="goal-list">
+              <div class="goal-item">
+                <span class="goal-number">01</span>
+                <div>
+                  <h3>รายการเป็น output เดียว</h3>
+                  <p>มองสมาชิกทั้งหมดและลำดับของสมาชิกเป็นส่วนหนึ่งของ Array value</p>
+                </div>
+              </div>
+              <div class="goal-item">
+                <span class="goal-number">02</span>
+                <div>
+                  <h3>คำถามมีหลายแบบ</h3>
+                  <p>แยกให้ออกว่ากำลังถามทั้งรายการ สมาชิกหนึ่งตัว หรือจำนวนสมาชิก</p>
+                </div>
+              </div>
+              <div class="goal-item">
+                <span class="goal-number">03</span>
+                <div>
+                  <h3>ลำดับก็เป็นหลักฐาน</h3>
+                  <p>เมื่อใช้ toEqual รายการที่มีสมาชิกเหมือนกันแต่อยู่คนละลำดับยังถือว่าต่างกัน</p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="lesson-section mental-model" id="mental-model" aria-labelledby="model-title">
+            <div class="section-heading">
+              <p class="section-label">Mental model</p>
+              <h2 id="model-title">เริ่มจาก <em>รายการ</em> ไปสู่คำถาม</h2>
+            </div>
+            <p>
+              ใน Array lab function ไม่ได้คืนค่าเพียงคำเดียว แต่คืนรายการที่มีสมาชิกหลายตัว
+              ให้มอง output ทั้งก้อนก่อน แล้วค่อยถามว่าต้องการตรวจส่วนไหน
+            </p>
+
+            <div class="flow-line" aria-label="ลำดับจาก input ไป output">
+              <div class="flow-item">
+                <span>input</span>
+                <code>["red", "blue"]</code>
+              </div>
+              <span class="flow-arrow" aria-hidden="true">→</span>
+              <div class="flow-item flow-item-emphasis">
+                <span>function</span>
+                <code>addItem(items, "green")</code>
+              </div>
+              <span class="flow-arrow" aria-hidden="true">→</span>
+              <div class="flow-item">
+                <span>output</span>
+                <code>["red", "blue", "green"]</code>
+              </div>
+            </div>
+
+            <div class="array-specimen" aria-label="ตัวอย่าง array ที่มีสามสมาชิกตามลำดับ">
+              <span class="array-bracket" aria-hidden="true">[</span>
+              <span class="array-cell"><code>"red"</code></span>
+              <span class="array-separator" aria-hidden="true">,</span>
+              <span class="array-cell"><code>"blue"</code></span>
+              <span class="array-separator" aria-hidden="true">,</span>
+              <span class="array-cell"><code>"green"</code></span>
+              <span class="array-bracket" aria-hidden="true">]</span>
+            </div>
+
+            <aside class="quiet-note">
+              <strong>ถามก่อนเลือก matcher</strong>
+              <span>ต้องการรู้ว่ารายการตรงทั้งชุดไหม มีสมาชิกนี้ไหม หรือมีจำนวนเท่าไร?</span>
+            </aside>
+          </section>
+
+          <section class="lesson-section" id="ordered-value" aria-labelledby="ordered-title">
+            <div class="section-heading">
+              <p class="section-label">ค่าแบบ ordered value</p>
+              <h2 id="ordered-title">สมาชิกเหมือนกัน<br /><em>ไม่ได้แปลว่าเท่ากัน</em></h2>
+            </div>
+            <p>
+              เมื่อคำถามคือ “รายการทั้งชุดตรงกันไหม?” ให้ใช้ <code>toEqual</code>
+              เพราะ matcher นี้ตรวจสมาชิกและลำดับไปพร้อมกัน
+            </p>
+
+            <div class="array-comparison">
+              <article class="lesson-card lesson-card--success">
+                <p class="array-comparison-label">ตรงทั้งชุดและลำดับ</p>
+                <div class="array-specimen">
+                  <span class="array-bracket" aria-hidden="true">[</span>
+                  <span class="array-cell"><code>"a"</code></span>
+                  <span class="array-separator" aria-hidden="true">,</span>
+                  <span class="array-cell"><code>"b"</code></span>
+                  <span class="array-bracket" aria-hidden="true">]</span>
+                </div>
+                <pre><code>expect(["a", "b"]).toEqual(["a", "b"]);</code></pre>
+              </article>
+
+              <article class="lesson-card lesson-card--danger">
+                <p class="array-comparison-label">สมาชิกเหมือน แต่ลำดับต่าง</p>
+                <div class="array-specimen">
+                  <span class="array-bracket" aria-hidden="true">[</span>
+                  <span class="array-cell"><code>"b"</code></span>
+                  <span class="array-separator" aria-hidden="true">,</span>
+                  <span class="array-cell"><code>"a"</code></span>
+                  <span class="array-bracket" aria-hidden="true">]</span>
+                </div>
+                <pre><code>expect(["a", "b"]).toEqual(["b", "a"]);</code></pre>
+              </article>
+            </div>
+
+            <div class="code-block code-block--light code-example">
+              <div class="code-heading">
+                <span>ตัวอย่าง</span>
+                <code>playground/05_reverseList.test.ts</code>
+              </div>
+              <pre><code><span class="syntax-comment">// Assert: ตรวจสมาชิกและลำดับของ output</span>
+<span class="syntax-function">expect</span>(<span class="syntax-function">reverseList</span>([<span class="syntax-string">"first"</span>, <span class="syntax-string">"second"</span>]))
+  .<span class="syntax-method">toEqual</span>([<span class="syntax-string">"second"</span>, <span class="syntax-string">"first"</span>]);</code></pre>
+            </div>
+
+            <p class="section-note">
+              ถ้าคำถามของคุณสนใจแค่สมาชิกหนึ่งตัวหรือจำนวนสมาชิก ให้เปลี่ยน matcher ให้เล็กลงตามคำถามนั้น
+            </p>
+          </section>
+
+          <section class="lesson-section matcher-section" id="matchers" aria-labelledby="matcher-title">
+            <div class="section-heading">
+              <p class="section-label">เลือกหลักฐานให้ตรงคำถาม</p>
+              <h2 id="matcher-title">Array matcher <em>field guide</em></h2>
+            </div>
+            <p>
+              matcher เดิมจาก String lab ยังใช้กับ array ได้ แต่คำถามเปลี่ยนไป
+              บทนี้เพิ่ม <code>toEqual</code> เพื่อใช้ตรวจค่ารายการทั้งชุด
+            </p>
+
+            <div class="matcher-list">
+              <article class="lesson-card lesson-card--featured matcher-entry">
+                <div class="matcher-heading">
+                  <code>toEqual</code>
+                  <span>whole value</span>
+                </div>
+                <div class="matcher-copy">
+                  <h3>รายการตรงทั้งชุดไหม?</h3>
+                  <p>ใช้เมื่อต้องการตรวจสมาชิกและลำดับของ array พร้อมกัน</p>
+                  <pre><code>expect(makeList("red", "blue")).toEqual(["red", "blue"]);</code></pre>
+                  <p class="matcher-question"><strong>คำถาม:</strong> output มีค่าและลำดับตรงกับรายการนี้พอดีไหม?</p>
+                </div>
+              </article>
+
+              <article class="lesson-card matcher-entry">
+                <div class="matcher-heading">
+                  <code>toContain</code>
+                  <span>member</span>
+                </div>
+                <div class="matcher-copy">
+                  <h3>มีสมาชิกนี้อยู่ไหม?</h3>
+                  <p>ใช้เมื่อไม่จำเป็นต้องตรวจสมาชิกตัวอื่นหรือทั้งลำดับ</p>
+                  <pre><code>expect(addItem(["read"], "test")).toContain("test");</code></pre>
+                  <p class="matcher-question"><strong>คำถาม:</strong> รายการมีสมาชิกที่เราตามหาอยู่หรือไม่?</p>
+                </div>
+              </article>
+
+              <article class="lesson-card matcher-entry">
+                <div class="matcher-heading">
+                  <code>toHaveLength</code>
+                  <span>count</span>
+                </div>
+                <div class="matcher-copy">
+                  <h3>มีสมาชิกกี่ตัว?</h3>
+                  <p>ใช้เมื่อต้องการตรวจจำนวน โดยไม่ต้องระบุสมาชิกทุกตัว</p>
+                  <pre><code>expect(takeItems(["one", "two", "three"], 2)).toHaveLength(2);</code></pre>
+                  <p class="matcher-question"><strong>คำถาม:</strong> output มีความยาวตามที่คาดไว้ไหม?</p>
+                </div>
+              </article>
+
+              <article class="lesson-card matcher-entry">
+                <div class="matcher-heading">
+                  <code>.not.toContain</code>
+                  <span>absence</span>
+                </div>
+                <div class="matcher-copy">
+                  <h3>ไม่มีสมาชิกที่ไม่ควรเหลือไหม?</h3>
+                  <p>เติม <code>.not</code> เพื่อยืนยันว่ารายการไม่พบสมาชิกนั้นแล้ว</p>
+                  <pre><code>expect(removeItem(["draft", "review"], "draft")).not.toContain("draft");</code></pre>
+                  <p class="matcher-question"><strong>คำถาม:</strong> สมาชิกที่ต้องลบหายไปจากรายการแล้วใช่ไหม?</p>
+                </div>
+              </article>
+            </div>
+
+            <aside class="rule-callout">
+              <strong>ให้ matcher สะท้อนขนาดของคำถาม</strong>
+              <p>
+                ถ้าถามทั้งรายการใช้ <code>toEqual</code>; ถามสมาชิกใช้ <code>toContain</code>;
+                ถามจำนวนใช้ <code>toHaveLength</code>; ถามการหายไปใช้ <code>.not.toContain</code>
+              </p>
+            </aside>
+          </section>
+
+          <section class="lesson-section failure-section" id="failure" aria-labelledby="failure-title">
+            <div class="section-heading">
+              <p class="section-label">เมื่อ test ไม่ผ่าน</p>
+              <h2 id="failure-title">Failure บอกว่า<br /><em>รายการต่างกันตรงไหน</em></h2>
+            </div>
+            <p>
+              ถ้า test ที่ใช้ <code>toEqual</code> ไม่ผ่าน ให้ดูรายการทั้งสองฝั่ง
+              แล้วตรวจว่าต่างกันที่สมาชิก ตำแหน่ง หรือจำนวน
+            </p>
+
+            <div class="failure-reading">
+              <div class="lesson-panel lesson-panel--danger failure-output">
+                <div class="output-heading">
+                  <span class="failure-mark" aria-hidden="true">×</span>
+                  <strong>AssertionError: arrays do not match</strong>
+                </div>
+                <dl>
+                  <div>
+                    <dt>expected</dt>
+                    <dd><code>["first", "second"]</code></dd>
+                  </div>
+                  <div>
+                    <dt>received</dt>
+                    <dd><code>["second", "first"]</code></dd>
+                  </div>
+                </dl>
+              </div>
+
+              <ol class="failure-steps">
+                <li><strong>อ่าน expected</strong><span>เราเขียนว่ารายการควรเป็นอย่างไร</span></li>
+                <li><strong>อ่าน received</strong><span>function คืนรายการอะไรจริง</span></li>
+                <li><strong>เช็กลำดับ</strong><span>สมาชิกเหมือนกัน แต่อยู่คนละตำแหน่งหรือไม่</span></li>
+              </ol>
+            </div>
+          </section>
+
+          <section class="lesson-section readiness-section" aria-labelledby="readiness-title">
+            <div class="section-heading">
+              <p class="section-label">พร้อมเมื่อไหร่ ค่อยเริ่ม</p>
+              <h2 id="readiness-title">ลองตอบให้ได้<br /><em>3 คำถาม</em></h2>
+            </div>
+            <ol class="readiness-list">
+              <li>ถ้าต้องการตรวจสมาชิกและลำดับของ array ทั้งชุด ควรใช้ matcher ไหน?</li>
+              <li>ถ้าสนใจเพียงว่ารายการมีสมาชิกหนึ่งตัวหรือไม่ ควรใช้ matcher ไหน?</li>
+              <li>ถ้า test fail เพราะ expected กับ received สลับตำแหน่งกัน นั่นบอกอะไรเรา?</li>
+            </ol>
+            <p class="closing-note">ถ้าตอบได้แล้ว คุณพร้อมเริ่มฝึกตรวจ Array values ใน playground</p>
+          </section>
+        </article>
+      </main>
+
+      <footer class="site-footer">
+        <span>Basic Vitest / 04 Array Values</span>
+        <span>pre-lab reading</span>
+      </footer>
+    </div>
+  </body>
+</html>

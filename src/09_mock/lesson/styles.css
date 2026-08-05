@@ -1,0 +1,11 @@
+@layer lesson.chapter {
+  .mock-network { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.65rem; align-items: center; margin: 2rem 0; }
+  .mock-node { display: grid; min-height: 5.5rem; padding: 1rem 0.65rem; align-content: center; gap: 0.45rem; background: var(--color-accent-soft); border: var(--border-width) solid var(--color-line); text-align: center; }
+  .mock-node span { color: var(--color-muted); font-size: 0.72rem; font-weight: 700; text-transform: uppercase; }
+  .mock-node--subject { background: var(--color-success-soft); border-color: var(--color-success); }
+  .mock-node--mock { background: var(--color-warning-soft); border-color: var(--color-warning); }
+  .mock-arrow { color: var(--color-accent); font-size: 1.3rem; text-align: center; }
+  .comparison-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: 1rem; margin-top: 1.7rem; }
+  .comparison-grid pre { margin: 1rem 0; color: var(--color-muted); font-size: 0.78rem; }
+  @media (max-width: 560px) { .mock-network { grid-template-columns: 1fr; } .mock-arrow { transform: rotate(90deg); } }
+}

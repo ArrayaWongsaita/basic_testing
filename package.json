@@ -1,0 +1,49 @@
+{
+  "name": "Basic-Vitest",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "vitest",
+    "test:run": "vitest run",
+    "test:answers": "vitest run --config vitest.answers.config.mjs",
+    "test:01": "vitest watch src/01_run",
+    "test:01:run": "vitest run src/01_run",
+    "test:02": "vitest src/02_number/playground",
+    "test:03": "vitest src/03_string/playground",
+    "test:04": "vitest src/04_array/playground",
+    "test:05": "vitest src/05_object/playground",
+    "test:06": "vitest src/06_error/playground",
+    "test:07": "vitest src/07_async/playground",
+    "test:08": "vitest src/08_lifecycle/playground",
+    "test:09": "vitest src/09_mock/playground",
+    "test:10": "vitest src/10_module_mocking/playground",
+    "test:11": "vitest src/11_tdd/playground",
+    "test:12": "vitest src/12_supertest_basics/playground",
+    "test:13": "vitest src/13_http_requests/playground",
+    "test:14": "vitest src/14_http_errors/playground",
+    "test:15": "vitest src/15_repository_integration/playground",
+    "test:16": "vitest src/16_jwt_auth/playground",
+    "test:17": "vitest src/17_dependency_boundaries/playground",
+    "test:18": "vitest src/18_task_api_capstone/playground",
+    "check:lessons": "node scripts/check-lessons.mjs"
+  },
+  "type": "module",
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "packageManager": "pnpm@11.20.0+sha512.9a6f330a95b66446ea088faf1521405a8a01f07fde7124cc9958dfed52d4bb436737e65b08f85f37b46fcba375092558ac51262b816844b22f63406ed166bfee",
+  "dependencies": {
+    "express": "5.2.1",
+    "jsonwebtoken": "9.0.3",
+    "typescript": "^7.0.2",
+    "vitest": "^4.1.10"
+  },
+  "devDependencies": {
+    "@types/express": "5.0.6",
+    "@types/jsonwebtoken": "9.0.10",
+    "@types/node": "^26.1.2",
+    "@types/supertest": "7.2.1",
+    "supertest": "7.2.2"
+  }
+}

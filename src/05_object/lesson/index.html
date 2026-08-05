@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="บทอ่านก่อนเริ่ม Lab ของ Vitest บทที่ 05: Object Values และ Object Matchers" />
+    <title>อ่านก่อนเริ่ม Lab — 05 / Object Values</title>
+    <link rel="stylesheet" href="../../styles/lesson.css" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body data-lesson="object">
+    <a class="skip-link" href="#main-content">ข้ามไปยังเนื้อหา</a>
+    <div class="page-shell">
+      <header class="site-header">
+        <a class="brand" href="#overview" aria-label="กลับไปด้านบน"><span class="brand-mark" aria-hidden="true">V</span><span><strong>Basic Vitest</strong><small>chapter 05 / pre-lab</small></span></a>
+        <span class="header-note">อ่านก่อนเริ่ม lab</span>
+      </header>
+      <main id="main-content">
+        <article class="lesson-document">
+          <section class="lesson-intro" id="overview" aria-labelledby="page-title">
+            <p class="eyebrow">05 / Object Values</p>
+            <h1 id="page-title">อ่าน object ให้เห็น<br /><em>คำถามที่เล็กลง</em></h1>
+            <p class="lead">จาก Array lab ที่ตรวจ output ทั้งรายการ บทนี้จะพาแยกคำถามของ object ออกเป็นทั้งก้อน บางส่วน และ property ที่สนใจ</p>
+            <p class="lesson-thesis"><span class="annotation-label">คำถามหลักของบทนี้</span><strong>เราต้องตรวจ object ทั้งก้อน หรือแค่ส่วนที่สำคัญ?</strong></p>
+          </section>
+          <nav class="lesson-nav" aria-label="สารบัญบทเรียน">
+            <a href="#mental-model">มอง object เป็น shape</a><a href="#questions">ลดขนาดคำถาม</a><a href="#matchers">เลือก matcher</a><a href="#failure">อ่าน failure</a>
+          </nav>
+          <section class="lesson-section learning-goals" aria-labelledby="goals-title">
+            <div class="section-heading"><p class="section-label">ก่อนลงมือเขียน</p><h2 id="goals-title">แยกให้ได้<br /><em>3 ระดับ</em></h2></div>
+            <div class="goal-list">
+              <div class="goal-item"><span class="goal-number">01</span><div><h3>ทั้ง object</h3><p>ใช้เมื่อทุก property และค่าของมันเป็นส่วนหนึ่งของคำตอบ</p></div></div>
+              <div class="goal-item"><span class="goal-number">02</span><div><h3>บางส่วนของ shape</h3><p>ใช้เมื่อสนใจเฉพาะ property ที่ function ควรเปลี่ยนหรือรักษาไว้</p></div></div>
+              <div class="goal-item"><span class="goal-number">03</span><div><h3>property เดียว</h3><p>ใช้เมื่อคำถามแคบลงเหลือ path หนึ่งใน object</p></div></div>
+            </div>
+          </section>
+          <section class="lesson-section mental-model" id="mental-model" aria-labelledby="model-title">
+            <div class="section-heading"><p class="section-label">Mental model</p><h2 id="model-title">object คือ<br /><em>shape ที่มีความหมาย</em></h2></div>
+            <p>อย่าเริ่มจากชื่อ matcher ให้เริ่มจาก output ที่ได้จริงก่อน object หนึ่งค่ามีทั้งชื่อ property, ค่า และความสัมพันธ์ระหว่าง property เหล่านั้น</p>
+            <div class="flow-line" aria-label="ลำดับจาก input ไป output"><div class="flow-item"><span>input</span><code>"Mina", 28</code></div><span class="flow-arrow" aria-hidden="true">→</span><div class="flow-item flow-item-emphasis"><span>function</span><code>makeProfile(...)</code></div><span class="flow-arrow" aria-hidden="true">→</span><div class="flow-item"><span>output</span><code>{ name, age }</code></div></div>
+            <div class="object-map" aria-label="สามวิธีถาม object"><span class="object-map-node object-map-node--wide">ทั้งก้อน<br /><code>toEqual</code></span><span class="object-map-line" aria-hidden="true">↘</span><span class="object-map-node">บางส่วน<br /><code>toMatchObject</code></span><span class="object-map-line" aria-hidden="true">↘</span><span class="object-map-node">property<br /><code>toHaveProperty</code></span></div>
+            <aside class="quiet-note"><strong>ถามก่อนเลือก matcher</strong><span>คำตอบที่ต้องพิสูจน์ใหญ่เท่ากับ object ทั้งก้อน หรือเล็กกว่านั้น?</span></aside>
+          </section>
+          <section class="lesson-section" id="questions" aria-labelledby="questions-title">
+            <div class="section-heading"><p class="section-label">คำถามเล็กลงได้</p><h2 id="questions-title">ไม่ต้องตรวจ<br /><em>ทุกอย่างทุกครั้ง</em></h2></div>
+            <p>ถ้า function เปลี่ยนเพียง role การตรวจทั้ง object อาจทำให้ test ผูกกับรายละเอียดที่ไม่เกี่ยวข้อง ให้เลือกหลักฐานเท่าที่คำถามต้องการ</p>
+            <div class="comparison-grid"><article class="lesson-card lesson-card--featured"><h3>ทั้งก้อน</h3><pre><code>expect(makeProfile("Mina", 28))
+  .toEqual({ name: "Mina", age: 28 });</code></pre><p>ใช้เมื่อ shape ทั้งหมดคือคำตอบ</p></article><article class="lesson-card"><h3>บางส่วน</h3><pre><code>expect(updateProfile(profile, { role: "mentor" }))
+  .toMatchObject({ role: "mentor" });</code></pre><p>ใช้เมื่อสนใจเฉพาะสิ่งที่เปลี่ยน</p></article></div>
+          </section>
+          <section class="lesson-section matcher-section" id="matchers" aria-labelledby="matcher-title">
+            <div class="section-heading"><p class="section-label">เลือกหลักฐานให้ตรงคำถาม</p><h2 id="matcher-title">Object matcher <em>field guide</em></h2></div>
+            <div class="matcher-list">
+              <article class="lesson-card lesson-card--featured matcher-entry"><div class="matcher-heading"><code>toEqual</code><span>whole shape</span></div><div class="matcher-copy"><h3>object ตรงทั้งก้อนไหม?</h3><p>ตรวจ property และค่าทั้งหมดของ output</p><pre><code>expect(result).toEqual({ name: "Mina", age: 28 });</code></pre></div></article>
+              <article class="lesson-card matcher-entry"><div class="matcher-heading"><code>toMatchObject</code><span>partial shape</span></div><div class="matcher-copy"><h3>ส่วนที่สนใจตรงไหม?</h3><p>ตรวจเฉพาะ property ที่ระบุ และปล่อยรายละเอียดอื่นไว้</p><pre><code>expect(result).toMatchObject({ role: "mentor" });</code></pre></div></article>
+              <article class="lesson-card matcher-entry"><div class="matcher-heading"><code>toHaveProperty</code><span>property path</span></div><div class="matcher-copy"><h3>มี property นี้ไหม?</h3><p>ตรวจ path ที่อาจอยู่ข้างใน object และระบุค่าได้ด้วย</p><pre><code>expect(result).toHaveProperty("contact.email", "mina@example.com");</code></pre></div></article>
+            </div>
+            <aside class="rule-callout"><strong>ขนาดคำถามควรพอดีกับ matcher</strong><p>ทั้งก้อนใช้ <code>toEqual</code>; shape บางส่วนใช้ <code>toMatchObject</code>; path เดียวใช้ <code>toHaveProperty</code></p></aside>
+          </section>
+          <section class="lesson-section failure-section" id="failure" aria-labelledby="failure-title">
+            <div class="section-heading"><p class="section-label">เมื่อ test ไม่ผ่าน</p><h2 id="failure-title">Failure บอกว่า<br /><em>shape ต่างตรงไหน</em></h2></div>
+            <p>ถ้า object test fail อย่ารีบเปลี่ยน matcher ให้เทียบ expected กับ received ก่อน แล้วถามว่าหาย property, ค่าไม่ตรง หรือกำลังตรวจทั้งก้อนเกินความจำเป็น</p>
+            <div class="failure-reading"><div class="lesson-panel lesson-panel--danger failure-output"><div class="output-heading"><span class="failure-mark" aria-hidden="true">×</span><strong>AssertionError: objects do not match</strong></div><dl><div><dt>expected</dt><dd><code>{ role: "mentor" }</code></dd></div><div><dt>received</dt><dd><code>{ role: "learner" }</code></dd></div></dl></div><ol class="failure-steps"><li><strong>อ่าน expected</strong><span>เราต้องการเห็น property และค่าอะไร</span></li><li><strong>อ่าน received</strong><span>function คืนค่าอะไรจริง</span></li><li><strong>ทบทวนขนาดคำถาม</strong><span>ต้องตรวจทั้ง object หรือเฉพาะ property นี้</span></li></ol></div>
+          </section>
+          <section class="lesson-section readiness-section" aria-labelledby="readiness-title"><div class="section-heading"><p class="section-label">พร้อมเมื่อไหร่ ค่อยเริ่ม</p><h2 id="readiness-title">ลองตอบให้ได้<br /><em>3 คำถาม</em></h2></div><ol class="readiness-list"><li>เมื่อ object ทั้งก้อนคือคำตอบ ควรใช้ matcher ไหน?</li><li>ถ้าสนใจเพียง role ที่เปลี่ยน ควรลดคำถามด้วย matcher ไหน?</li><li>ถ้า property อยู่ใน object ซ้อน ควรระบุ path อย่างไร?</li></ol><p class="closing-note">ถ้าตอบได้แล้ว คุณพร้อมเริ่มฝึกตรวจ Object values ใน playground</p></section>
+        </article>
+      </main>
+      <footer class="site-footer"><span>Basic Vitest / 05 Object Values</span><span>pre-lab reading</span></footer>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,17 @@
+@layer lesson.chapter {
+  .architecture-flow { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) auto minmax(0, 1fr); gap: 0.6rem; align-items: center; margin: 2rem 0; }
+  .architecture-flow div { display: grid; min-height: 6.5rem; padding: 1rem; align-content: center; gap: 0.35rem; border-top: 0.3rem solid var(--color-accent); background: var(--color-accent-soft); }
+  .architecture-flow .architecture-flow--route { border-top-color: var(--color-success); background: var(--color-success-soft); }
+  .architecture-flow .architecture-flow--data { border-top-color: var(--color-warning); background: var(--color-warning-soft); }
+  .architecture-flow span, .repo-contract span { color: var(--color-muted); font-family: var(--font-mono); font-size: 0.7rem; text-transform: uppercase; }
+  .architecture-flow strong, .repo-contract code, .crud-grid code { font-family: var(--font-mono); }
+  .architecture-flow small, .repo-contract span { color: var(--color-muted); }
+  .repo-contract { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.7rem; margin: 1.7rem 0; }
+  .repo-contract div { display: grid; min-height: 5.8rem; padding: 1rem; align-content: center; gap: 0.5rem; border-left: 0.2rem solid var(--color-accent); background: var(--color-surface); }
+  .repo-contract div:nth-child(2) { border-left-color: var(--color-success); }
+  .repo-contract div:nth-child(3) { border-left-color: var(--color-warning); }
+  .crud-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin: 1.7rem 0; }
+  .crud-grid code { color: var(--color-accent-strong); font-size: 1.1rem; font-weight: 700; }
+  .crud-grid h3 { margin: 0.7rem 0 0.4rem; }
+  @media (max-width: 700px) { .architecture-flow { grid-template-columns: 1fr; } .architecture-flow b { transform: rotate(90deg); text-align: center; } .repo-contract, .crud-grid { grid-template-columns: 1fr; } }
+}

@@ -1,0 +1,16 @@
+@layer lesson.chapter {
+  .middleware-stack { display: grid; grid-template-columns: 1fr auto 1fr auto 1fr; gap: 0.6rem; align-items: center; margin: 2rem 0; }
+  .middleware-stack div { display: grid; min-height: 6.5rem; padding: 1rem; align-content: center; gap: 0.35rem; border-left: 0.3rem solid var(--color-accent); background: var(--color-accent-soft); }
+  .middleware-stack div:nth-of-type(2) { border-left-color: var(--color-success); background: var(--color-success-soft); }
+  .middleware-stack .middleware-stack--error { border-left-color: var(--color-danger); background: var(--color-danger-soft); }
+  .middleware-stack span { color: var(--color-muted); font-family: var(--font-mono); font-size: 0.7rem; font-weight: 700; }
+  .middleware-stack small { color: var(--color-muted); }
+  .error-grid, .async-split { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin: 1.7rem 0; }
+  .error-grid code { color: var(--color-accent-strong); font-size: 1.5rem; font-weight: 700; }
+  .error-grid h3 { margin: 0.7rem 0 0.4rem; }
+  .async-split { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .async-split .lesson-card { display: grid; gap: 0.6rem; }
+  .async-split code { color: var(--color-accent-strong); }
+  .path-label { color: var(--color-muted); font-family: var(--font-mono); font-size: 0.7rem; text-transform: uppercase; }
+  @media (max-width: 700px) { .middleware-stack { grid-template-columns: 1fr; } .middleware-stack b { transform: rotate(90deg); text-align: center; } .error-grid, .async-split { grid-template-columns: 1fr; } }
+}

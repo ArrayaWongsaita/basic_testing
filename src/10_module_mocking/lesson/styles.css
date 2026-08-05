@@ -1,0 +1,11 @@
+@layer lesson.chapter {
+  .module-boundary { display: grid; grid-template-columns: minmax(0, 1fr) 8rem minmax(0, 1fr); gap: 0.5rem; align-items: stretch; margin: 2rem 0; }
+  .module-box { display: grid; min-height: 6rem; padding: 1rem; align-content: center; gap: 0.45rem; background: var(--color-accent-soft); border: var(--border-width) solid var(--color-line); text-align: center; }
+  .module-box span { color: var(--color-muted); font-size: 0.72rem; font-weight: 700; text-transform: uppercase; }
+  .module-box--subject { background: var(--color-success-soft); border-color: var(--color-success); }
+  .module-box--dependency { background: var(--color-warning-soft); border-color: var(--color-warning); }
+  .module-seam { display: grid; align-content: center; gap: 0.35rem; color: var(--color-accent); text-align: center; }
+  .module-seam span { font-size: 0.7rem; }
+  .module-seam strong { font-family: var(--font-mono); font-size: 0.8rem; }
+  @media (max-width: 620px) { .module-boundary { grid-template-columns: 1fr; } .module-seam { padding: 0.5rem; border-block: var(--border-width) dashed var(--color-line-strong); } }
+}
